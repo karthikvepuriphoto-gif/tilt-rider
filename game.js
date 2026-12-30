@@ -122,6 +122,19 @@ const TRACKS = [
     sky: [0x3a70b0, 0xffd090, 0xe0a060], sun: [0.6, 0.5, -0.3], sunCol: 0xfff0c0, sunInt: 3.0, hemi: [0xffe8c0, 0xc08040, 1.25], fog: [0xf0d0a0, 150, 1150], grip: .92, art: 'linear-gradient(#3a70b0,#ffd090 60%,#d09050 61%)' },
   { id: 'tokyo', name: 'Tokyo Neon', desc: 'Neon alleys and towering towers.', theme: 'tokyo', landmark: 'tokyo', R: 400, seed: 144, rad: [[2, .14, 1], [4, .07, 0], [6, .025, 1]], hills: [[2, 2.5, 0], [5, 1.2, 1]], laps: 2, traffic: 15, obst: 8, cross: 7, ramps: 3, bumps: 1, diff: 3,
     sky: [0x08061a, 0x281848, 0x100828], sun: [0.25, 0.6, 0.35], sunCol: 0xff60c0, sunInt: 0.9, hemi: [0x7060b0, 0x201830, 1.15], fog: [0x1a1030, 85, 820], grip: 1, night: true, art: 'linear-gradient(#08061a,#481868 70%,#100818 71%)' },
+  { id: 'sydney', name: 'Sydney Harbour Dash', desc: 'Zoom along the harbour past the shiny Opera House sails!', theme: 'sydney', landmark: 'opera', rw: 10.4, R: 435, seed: 155, rad: [[2, .12, .3], [3, .07, 1.2], [5, .04, 2]], hills: [[2, 4, 0], [5, 2, 1]], laps: 2, traffic: 6, obst: 6, cross: 3, ramps: 3, bumps: 2, diff: 1,
+    sky: [0x2f86e0, 0xcfe8ff, 0x7ab8e8], sun: [0.5, 0.5, -0.4], sunCol: 0xfff6e0, sunInt: 2.8, hemi: [0xdaf0ff, 0x8a9a80, 1.3], fog: [0xcde4f4, 150, 1200], grip: 1, art: 'linear-gradient(#2f86e0,#cfe8ff 60%,#f4f4f0 61%,#1f6fb0 75%)' },
+  { id: 'rio', name: 'Rio Mountain Ride', desc: 'Climb the green hills of Rio — Christ the Redeemer watches from the top!', theme: 'rio', landmark: 'redeemer', rw: 9.4, R: 480, seed: 166, rad: [[3, .12, 1], [5, .07, 2], [7, .03, 0]], hills: [[2, 18, .5], [4, 7, 2]], laps: 2, traffic: 4, obst: 8, cross: 2, ramps: 5, bumps: 3, diff: 3,
+    sky: [0x3a7ad0, 0xffd8a8, 0x6aa080], sun: [-0.6, 0.3, -0.4], sunCol: 0xffd8a0, sunInt: 2.6, hemi: [0xffe8d0, 0x3a6a3a, 1.2], fog: [0xe8d0b0, 130, 1050], grip: .97, art: 'linear-gradient(#3a7ad0,#ffd8a8 55%,#3a8a4a 56%)' },
+  { id: 'rome', name: 'Roman Colosseum Sprint', desc: 'Race like a gladiator around the giant Colosseum!', theme: 'rome', landmark: 'colosseum', rw: 9.8, R: 425, seed: 177, rad: [[2, .13, 0], [4, .07, 1.5], [6, .035, .5]], hills: [[2, 5, 1], [5, 2, 0]], laps: 2, traffic: 8, obst: 9, cross: 4, ramps: 2, bumps: 4, diff: 2,
+    sky: [0x4a86d0, 0xffe0b0, 0xd8b088], sun: [0.4, 0.35, -0.5], sunCol: 0xffe8c0, sunInt: 2.8, hemi: [0xfff0d8, 0xa07850, 1.25], fog: [0xf0d8b0, 140, 1100], grip: .96, art: 'linear-gradient(#4a86d0,#ffe0b0 60%,#c8a070 61%)' },
+  { id: 'sf', name: 'Golden Gate Fog Run', desc: 'Sneak through the foggy bay — look for the big red Golden Gate Bridge!', theme: 'sf', landmark: 'goldengate', rw: 9.6, R: 450, seed: 188, rad: [[2, .11, 2], [3, .09, .5], [5, .05, 1]], hills: [[3, 11, 0], [5, 4, 1.5]], laps: 2, traffic: 10, obst: 7, cross: 5, ramps: 3, bumps: 3, diff: 2,
+    sky: [0x7a90a8, 0xd8dee4, 0x9aa8b4], sun: [-0.3, 0.45, -0.5], sunCol: 0xfff4e8, sunInt: 1.8, hemi: [0xe0e8f0, 0x6a7a70, 1.35], fog: [0xc8d0d8, 70, 720], grip: .97, art: 'linear-gradient(#7a90a8,#d8dee4 55%,#c8402a 56%,#c8402a 60%,#5a7aa0 61%)' },
+  { id: 'dubai', name: 'Dubai Night Lights', desc: 'Glittering desert city at night under the super-tall Burj Khalifa!', theme: 'dubai', landmark: 'burj', R: 400, seed: 199, rad: [[2, .15, 1], [4, .07, 0], [6, .025, 2]], hills: [[2, 2, 0], [4, 1, 1]], laps: 2, traffic: 18, obst: 8, cross: 9, ramps: 3, bumps: 1, diff: 4,
+    sky: [0x060a24, 0x3a2050, 0x140c28], sun: [0.3, 0.6, 0.3], sunCol: 0xffc080, sunInt: 0.9, hemi: [0x6a70b0, 0x302018, 1.15], fog: [0x1c1434, 85, 820], grip: 1, night: true, art: 'linear-gradient(#060a24,#5a2a70 70%,#d0a050 71%,#140c18 73%)' },
+  { id: 'mumbai', name: 'Mumbai Sea Breeze', desc: 'Sunset ride by the sea to the Gateway of India!', theme: 'mumbai', landmark: 'gateway', rw: 10, R: 445, seed: 211, rad: [[2, .12, 1.5], [4, .08, .3], [6, .04, 1]], hills: [[2, 3, 0], [5, 1.5, 1]], laps: 2, traffic: 12, obst: 7, cross: 6, ramps: 4, bumps: 2, diff: 3,
+    sky: [0x3a4a9a, 0xff9a60, 0xc87050], sun: [-0.7, 0.15, -0.3], sunCol: 0xffa060, sunInt: 2.4, hemi: [0xffd0b0, 0x806050, 1.2], fog: [0xe8a080, 120, 1000], grip: .98, art: 'linear-gradient(#3a4a9a,#ff9a60 60%,#d8b070 61%,#2a5a90 72%)' },
+
 ];
 
 /* ---------------- save ---------------- */
@@ -478,12 +491,18 @@ const THEMECOL = {
   nyc: { L: ['#707880', '#9098a0', '#606870', '#282830', '#181820'], base: 0x181820 },
   egypt: { L: ['#e0c080', '#d0a060', '#c89050', '#b87840', '#e0b870', '#d8a868'], base: 0xd8a868 },
   tokyo: { L: ['#686878', '#888898', '#585868', '#282038', '#181028'], base: 0x181028 },
+  sydney: { L: ['#e0d0a0', '#e8dcb0', '#d0c090', '#b8a878', '#b8a878'], R: ['#c8c098', '#80b058', '#68a048', '#508838', '#6a9a50'], base: 0x1f78c0 },
+  rio: { L: ['#7aa040', '#4f8a30', '#3d7a28', '#2f6a22', '#3a6a2a'], base: 0x2f5f22 },
+  rome: { L: ['#c8a878', '#d0b088', '#b89068', '#a07850', '#c8a070', '#c0a078'], base: 0xc0a078 },
+  sf: { L: ['#b8b8a0', '#c8c8a8', '#a8b090', '#90a080', '#90a080'], R: ['#a8a890', '#6a9058', '#5a8048', '#4a7040', '#5a8050'], base: 0x3a6a98 },
+  dubai: { L: ['#787080', '#9890a0', '#686070', '#302838', '#201828'], base: 0x201828 },
+  mumbai: { L: ['#d8c090', '#e0c8a0', '#c8b080', '#b09868', '#b09868'], R: ['#c8b088', '#80a050', '#6a9040', '#588038', '#6a8848'], base: 0x2a6aa0 },
 };
-const CITY_THEMES = new Set(['city', 'paris', 'london', 'nyc', 'tokyo', 'hyd']);
-const DESERT_THEMES = new Set(['canyon', 'egypt']);
-const COAST_THEMES = new Set(['coast', 'taj']);
-const FOREST_THEMES = new Set(['forest', 'beijing']);
-const CONE_THEMES = new Set(['city', 'coast', 'paris', 'london', 'tokyo', 'nyc', 'hyd', 'taj']);
+const CITY_THEMES = new Set(['city', 'paris', 'london', 'nyc', 'tokyo', 'hyd', 'dubai']);
+const DESERT_THEMES = new Set(['canyon', 'egypt', 'rome']);
+const COAST_THEMES = new Set(['coast', 'taj', 'sydney', 'sf', 'mumbai']);
+const FOREST_THEMES = new Set(['forest', 'beijing', 'rio']);
+const CONE_THEMES = new Set(['city', 'coast', 'paris', 'london', 'tokyo', 'nyc', 'hyd', 'taj', 'sydney', 'sf', 'dubai', 'mumbai']);
 let RW = 8.4;
 function buildWorld(def) { RW = def.rw || 8.4;
   scene = new THREE.Scene(); track = genTrack(def); const tr = track, N = tr.N, th = def.theme;
@@ -559,7 +578,7 @@ function buildScenery(def) {
 }
 function buildBackdrop(def) {
   const th = def.theme, rnd = rngf(def.seed * 3), list = [];
-  const colMap = { coast: 0x6f9a7a, canyon: 0xb0603a, city: 0x1a1a30, forest: 0x3a4a5a, snow: 0xc8d4e4, taj: 0x8ab070, hyd: 0xa87850, paris: 0x2a2838, beijing: 0x5a6a48, london: 0x505868, nyc: 0x1a1a30, egypt: 0xc89050, tokyo: 0x281838 };
+  const colMap = { coast: 0x6f9a7a, canyon: 0xb0603a, city: 0x1a1a30, forest: 0x3a4a5a, snow: 0xc8d4e4, taj: 0x8ab070, hyd: 0xa87850, paris: 0x2a2838, beijing: 0x5a6a48, london: 0x505868, nyc: 0x1a1a30, egypt: 0xc89050, tokyo: 0x281838, sydney: 0x6f9a7a, rio: 0x3a6a3a, rome: 0xb09070, sf: 0x6a7a80, dubai: 0x201838, mumbai: 0x8a7860 };
   const col = colMap[th] || 0x606870;
   const isCity = CITY_THEMES.has(th), isCoast = COAST_THEMES.has(th), isDesert = DESERT_THEMES.has(th);
   const cnt = isCoast ? 22 : 40;
@@ -572,7 +591,21 @@ function buildBackdrop(def) {
 function buildLandmarks(def) {
   const lm = def.landmark; if (!lm) return;
   const tr = track, i = Math.floor(tr.N * .35), p = tr.P[i], r = tr.R[i], side = 1;
-  const ox = p.x + r.x * (RW + 28) * side, oz = p.z + r.z * (RW + 28) * side, oy = p.y;
+  const far = RW + 28 + ({ colosseum: 10, redeemer: 45, goldengate: 6, burj: 50 }[lm] || 0);
+  let ox = p.x + r.x * far * side, oz = p.z + r.z * far * side;
+  const NEWLM = ['opera', 'redeemer', 'colosseum', 'goldengate', 'burj', 'gateway'];
+  if (NEWLM.includes(lm)) {
+    // Put the landmark up ahead on the outside of the bend so riders see it rising over the road as they approach
+    const t0 = tr.T[i], t1 = tr.T[(i + Math.floor(tr.N * .04)) % tr.N], turn = Math.sign(t0.x * t1.z - t0.z * t1.x) || 1;
+    const clear = RW + 40, ahead = lm === 'burj' ? 420 : 150;
+    const minD = (x, z) => { let m = 1e9; for (let k = 0; k < tr.N; k += 2) { const q = tr.P[k]; m = Math.min(m, Math.hypot(q.x - x, q.z - z)); } return m; };
+    for (const sg of [-turn, turn]) {
+      let found = false;
+      for (let off = lm === 'burj' ? 0 : 40; off <= 260; off += 20) { const x = p.x + t0.x * ahead + r.x * off * sg, z = p.z + t0.z * ahead + r.z * off * sg; if (minD(x, z) > clear) { ox = x; oz = z; found = true; break; } }
+      if (found) break;
+    }
+  }
+  const oy = NEWLM.includes(lm) ? Math.max(p.y, terrainY(i, side, far) - 1) : p.y; // sit on the terrain so hills never hide it
   const g = new THREE.Group();
   const white = M(0xf4f0e8, 20), cream = M(0xe8dcc8, 15), stone = M(0x9a8a70, 10), gold = M(0xffd040, 40), dark = M(0x2a2a30, 20), iron = M(0x3a3a42, 30), brick = M(0xa05030, 15), sand = M(0xd8b870, 10);
   if (lm === 'taj') {
@@ -621,9 +654,46 @@ function buildLandmarks(def) {
     part(geo.box, M(0xc0c8d8, 30), 10, 40, 10, 0, 20, 0, g);
     part(geo.sph, M(0xff4060, 40), 6, 6, 6, 0, 44, 0, g);
     part(geo.box, M(0x4060ff, 40), 14, 3, 3, 0, 12, 0, g);
+  } else if (lm === 'opera') {
+    for (const [dx, sc, ry] of [[-12, 1, .25], [-4, 1.25, .2], [5, 1.4, .15], [14, 1, .1]]) {
+      const shell = part(geo.sph, white, 5 * sc, 11 * sc, 6 * sc, dx, 4, 0, g); shell.rotation.z = ry;
+    }
+    part(geo.box, cream, 38, 4, 14, 0, 2, 0, g);
+  } else if (lm === 'redeemer') {
+    part(new THREE.ConeGeometry(1, 1, 7), M(0x3a7a3a, 5), 30, 34, 30, 0, 17, 0, g); // the hill
+    part(geo.box, stone, 3, 3, 3, 0, 35, 0, g);
+    const glowW = new THREE.MeshBasicMaterial({ color: 0xfff8ee }); part(geo.box, glowW, 2.6, 11, 2.2, 0, 42, 0, g); // body
+    part(geo.box, glowW, 14, 1.8, 1.6, 0, 46, 0, g); // open arms
+    part(geo.sph, white, 1.6, 1.8, 1.6, 0, 48.6, 0, g);
+  } else if (lm === 'colosseum') {
+    const ring = new THREE.CylinderGeometry(1, 1, 1, 24, 1, true);
+    const o = part(ring, M(0xc8a878, 10), 22, 14, 18, 0, 7, 0, g); o.material.side = THREE.DoubleSide;
+    const band = M(0x8a6a48, 5), arch = M(0x5a4030, 5), tor = new THREE.TorusGeometry(1, .03, 4, 24);
+    for (let k = 0; k < 3; k++) part(tor, band, 22.2, 18.2, 22.2, 0, 3 + k * 4.5, 0, g).rotation.x = Math.PI / 2;
+    for (let k = 0; k < 16; k++) { const a = k / 16 * Math.PI * 2; part(geo.box, arch, 2, 3, .4, Math.cos(a) * 22.1, 5, Math.sin(a) * 18.1, g).rotation.y = -a + Math.PI / 2; }
+  } else if (lm === 'goldengate') {
+    const red = M(0xc8402a, 30);
+    for (const dx of [-22, 22]) { part(geo.box, red, 2.4, 38, 2.4, dx, 19, -2, g); part(geo.box, red, 2.4, 38, 2.4, dx, 19, 2, g); part(geo.box, red, 2.6, 2, 6, dx, 30, 0, g); part(geo.box, red, 2.6, 2, 6, dx, 36, 0, g); }
+    part(geo.box, red, 80, 1.6, 6, 0, 12, 0, g); // deck
+    for (let k = -9; k <= 9; k++) { const x = k * 4.4, ax = Math.abs(x), y = ax <= 22 ? 14 + 22 * (ax / 22) ** 2 : 36 - (ax - 22) * 1.1; part(geo.box, red, 3.6, .4, .4, x, y, 2.2, g); part(geo.box, red, 3.6, .4, .4, x, y, -2.2, g); }
+  } else if (lm === 'burj') {
+    const glass = new THREE.MeshBasicMaterial({ color: 0x9fc4ff }); // glows in the night sky so it stands out above the city
+    const tiers = [[10, 30], [8, 26], [6, 22], [4.4, 18], [3, 14], [1.8, 10]]; let y = 0;
+    for (const [w, h] of tiers) { part(geo.box, glass, w, h, w, 0, y + h / 2, 0, g); y += h; }
+    part(geo.cyl, M(0xffe0a0, 60), .4, 20, .4, 0, y + 10, 0, g);
+    part(geo.sph, M(0xff4040, 80), 1, 1, 1, 0, y + 20.5, 0, g);
+  } else if (lm === 'gateway') {
+    const ys = M(0xd8b878, 10);
+    part(geo.box, ys, 24, 4, 10, 0, 2, 0, g);
+    part(geo.box, ys, 7, 16, 9, -8.5, 12, 0, g); part(geo.box, ys, 7, 16, 9, 8.5, 12, 0, g);
+    part(geo.box, ys, 24, 6, 9, 0, 23, 0, g);
+    for (const dx of [-10, -3.5, 3.5, 10]) part(geo.cyl, ys, 1.2, 4, 1.2, dx, 28, 0, g);
+    part(geo.sph, cream, 3, 2.4, 3, 0, 27, 0, g);
+    part(geo.box, M(0x2a6aa0, 60), 60, .3, 30, 0, .2, 18, g); // sea front
   }
   g.position.set(ox, oy, oz);
-  g.scale.setScalar(lm === 'wall' ? 1.1 : lm === 'eiffel' ? 1.15 : 1);
+  if (NEWLM.includes(lm)) { const t = tr.T[i]; g.rotation.y = Math.atan2(-t.z, t.x); }
+  g.scale.setScalar(lm === 'redeemer' ? 2.4 : lm === 'colosseum' ? 1.6 : lm === 'burj' ? 2.2 : lm === 'opera' ? 1.5 : lm === 'gateway' ? 1.7 : lm === 'goldengate' ? 1.3 : lm === 'wall' ? 1.1 : lm === 'eiffel' ? 1.15 : 1);
   scene.add(g);
 }
 function makeCar(color) {
@@ -669,7 +739,7 @@ function makeRamp() {
 }
 function makeObstacle(th) {
   const g = new THREE.Group();
-  if (th === 'city' || th === 'coast' || th === 'paris' || th === 'london' || th === 'tokyo' || th === 'nyc') {
+  if (th === 'city' || th === 'coast' || th === 'paris' || th === 'london' || th === 'tokyo' || th === 'nyc' || th === 'sydney' || th === 'sf' || th === 'dubai' || th === 'mumbai') {
     for (const dx of [-.75, .75]) {
       part(new THREE.ConeGeometry(.42, 1.15, 10), M(0xff6a00, 25), 1, 1, 1, dx, .55, 0, g);
       part(geo.box, M(0xffffff), .55, .1, .55, dx, .05, 0, g);
@@ -735,6 +805,10 @@ function setupRace(ti) {
     const x = (k % 2 ? 1 : -1) * (1.0 + trnd() * 1.8);
     const rp = { m, s, x, len, h, w }; placeObj(m, s, x, 0); ramps.push(rp);
   }
+  // Keep the ramp run-ups clear: nudge cones/rocks and cross-traffic junctions away from every ramp
+  const nearRamp = (sv, pad) => ramps.find(rp => Math.abs(wrapDS(sv - rp.s)) < pad);
+  for (const ob of obstacles) { let g = 0; while (nearRamp(ob.s, 22) && g++ < 6) ob.s = (ob.s + 26) % track.L; placeObj(ob.m, ob.s, ob.x, 0); }
+  for (const c of crossTraffic) { let g = 0; while (nearRamp(c.s, 40) && g++ < 6) c.s = (c.s + 45) % track.L; placeObj(c.m, c.s, c.x, Math.PI / 2); }
   const nBump = def.bumps || 0;
   for (let k = 0; k < nBump; k++) {
     bumps.push({ s: 450 + (k + .3) * (track.L - 600) / Math.max(1, nBump), len: 18 + trnd() * 10, amp: 1.1 + trnd() * .7 });
@@ -881,7 +955,7 @@ function updateRacer(r, dt, inp) {
     }
     r.groundY = onRamp ? rampY : gl.y;
     // Stick to ramp surface unless truly launched (airVy from tip/bump)
-    const freefall = r.airVy !== 0 && (r.airY > r.groundY + 0.35 || !onRamp);
+    const freefall = r.airVy !== 0 && (r.airVy > 0 || r.airY > r.groundY + 0.35 || !onRamp); // rising = launched, even on slow frames near the tip
     if (freefall) {
       r.airVy -= 26 * dt; r.airY += r.airVy * dt;
       r.airPitch = lerp(r.airPitch, clamp(r.airVy * .045, -.5, .7), Math.min(1, dt * 6));
@@ -1206,9 +1280,11 @@ $('bStart').addEventListener('click', async () => {
 });
 $('bRace').onclick = () => goMenu('sTracks'); $('bGarage').onclick = () => goMenu('sGarage'); $('bSettings').onclick = () => goMenu('sSettings');
 $('rotGo').onclick = () => { rotDismissed = true; resize(); };
+// Gentle curve: same as before up to track 8, then +600 per track, so all stay well under the 24,000 Nova bike
+const trackCost = i => i <= 8 ? 1200 * i : 9600 + 600 * (i - 8);
 function renderTracks() {
   const el = $('trackList'); el.innerHTML = '';
-  TRACKS.forEach((t, i) => { const un = S.unlocked.includes(t.id); const cost = 1200 * i; const c = document.createElement('button'); c.className = 'card';
+  TRACKS.forEach((t, i) => { const un = S.unlocked.includes(t.id); const cost = trackCost(i); const c = document.createElement('button'); c.className = 'card';
     c.innerHTML = `<div class="art" style="background:${t.art}"></div><div class="inf"><h3>${t.name}</h3><p>${t.desc}</p><div class="meta"><span>${'★'.repeat(t.diff + 1)}${'☆'.repeat(4 - t.diff)}</span><span>${S.best[t.id] ? '⏱ ' + fmt(S.best[t.id]) : t.laps + ' laps'}</span></div></div>` + (un ? '' : `<div class="lock"><b>🔒</b>Finish top 3 on ${TRACKS[i - 1].name}<br>or unlock for 💰${cost.toLocaleString()}</div>`);
     c.onclick = () => { if (un) startRace(i); else if (S.cash >= cost) { S.cash -= cost; S.unlocked.push(t.id); save(); renderTracks(); showScreen('sTracks'); } else banner('Need 💰' + cost.toLocaleString(), 1300); };
     el.appendChild(c); });
@@ -1325,7 +1401,7 @@ $('rAgain').onclick = () => startRace(curTrack); $('rMenu').onclick = () => goMe
 resize(); refreshGarageBike(); applySound(); requestAnimationFrame(loop);
 window.TR = { camInfo: () => ({ w: VW(), h: VH(), short: Math.min(VW(), VH()), phone: Math.min(VW(), VH()) <= 500, fov: camera.fov }), obstacles: () => obstacles, crossTraffic: () => crossTraffic, ramps: () => ramps, bumps: () => bumps, snapCam: () => { camInit = false; }, get S() { return S; }, get rot() { return ROT; }, get paused() { return paused; }, get softPaused() { return softPaused; }, get RW() { return RW; }, setRot, get state() { return state; }, startRace, tilt, racers: () => racers, player, track: () => track, finish: () => { const p = player(); p.lap = track.def.laps - 1; p.s = track.L - 2; p.v = 40; }, crash: r => crash(r || player()), q: () => qName, goMenu, steer: () => readInput(0.016).steer, fastStart: () => { countT = 0.01; }, riderRect: () => { const bx = new THREE.Box3().setFromObject(player().b.root); let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9; for (let i = 0; i < 8; i++) { const v = new THREE.Vector3(i & 1 ? bx.max.x : bx.min.x, i & 2 ? bx.max.y : bx.min.y, i & 4 ? bx.max.z : bx.min.z).project(camera); const X = (v.x + 1) / 2 * VW(), Y = (1 - v.y) / 2 * VH(); x0 = Math.min(x0, X); x1 = Math.max(x1, X); y0 = Math.min(y0, Y); y1 = Math.max(y1, Y); } return { x0, y0, x1, y1 }; }, forceCross: i => { const c = crossTraffic[i|0]; if (!c) return null; c.mode = 'approach'; c.phase = 0; c.x = c.side * (RW + 22); c.dir = -c.side; c.hitT = 0; c.m.visible = true; placeObj(c.m, c.s, c.x, Math.PI / 2); return { s: c.s, x: c.x, side: c.side, mode: c.mode }; },
   forceJump: () => { const p = player(); const rp = ramps[0]; if (!rp) { p.airY = 2; p.airVy = 10; return null; } p.s = rp.s; p.x = rp.x; p.v = 42; p.airY = rp.h; p.airVy = 9; p.jumpCd = 0; return { s: rp.s, h: rp.h }; },
-  driveOntoRamp: (ri = 0) => { const p = player(); const rp = ramps[ri]; if (!rp) return null; p.s = rp.s - rp.len * .55; p.x = rp.x; p.v = 38; p.airY = 0; p.airVy = 0; p.jumpCd = 0; p.crashT = 0; p.ghost = 0; window.__jumps = 0; return { s: p.s, x: p.x, rampS: rp.s, len: rp.len, h: rp.h, w: rp.w }; },
+  driveOntoRamp: (ri = 0) => { const p = player(); const rp = ramps[ri]; if (!rp) return null; p.s = rp.s - rp.len * .55; p.x = rp.x; for (const c of traffic) if (Math.abs(wrapDS(c.s - rp.s)) < 60) c.s = (c.s + 120) % track.L; for (const r of racers) if (!r.isP && Math.abs(wrapDS(r.s - rp.s)) < 30) r.s = (r.s + 60) % track.L; p.v = 38; p.airY = 0; p.airVy = 0; p.jumpCd = 0; p.crashT = 0; p.ghost = 0; window.__jumps = 0; return { s: p.s, x: p.x, rampS: rp.s, len: rp.len, h: rp.h, w: rp.w }; },
   airInfo: () => { const p = player(); const rp = ramps.find(r => { let a = p.s - (r.s - r.len * .5); const L = track.L; if (a > L / 2) a -= L; if (a < -L / 2) a += L; return a >= -0.2 && a <= r.len + 0.3 && Math.abs(p.x - r.x) <= r.w * .55; }); const bx = new THREE.Box3().setFromObject(p.b.root); return { airY: p.airY, airVy: p.airVy, groundY: p.groundY, jumpCd: p.jumpCd, s: p.s, x: p.x, v: p.v, jumps: window.__jumps || 0, onRamp: !!rp, rampH: rp ? rp.h : 0, bikeMinY: bx.min.y, bikeY: p.b.root.position.y, roadY: (() => { frameAt(p.s, F); return F.p.y; })() }; },
   tracks: () => TRACKS.map(t => ({ id: t.id, name: t.name, theme: t.theme, landmark: t.landmark || null })),
   finishPlace: () => { const p = player(); return { place: p.place, done: p.done, ft: p.ft, raceTime }; },
