@@ -44,6 +44,7 @@
 <div id="sStart" class="screen show">
   <div class="logo">TILT<span>RIDER</span></div>
   <p class="tag">Tilt to steer. Kick to win. Ride the world.</p>
+  <div id="loadWrap" style="width:min(240px,60vw);height:6px;border-radius:99px;background:rgba(255,255,255,.16);overflow:hidden;margin:4px 0"><div id="loadBar" style="width:12%;height:100%;background:linear-gradient(90deg,#ffd25e,#ff5a2a);transition:width .18s"></div></div>
   <button class="big" id="bStart">Tap to start</button>
   <p class="hint">On iPad or phone this also turns on tilt steering.</p>
 </div>
@@ -91,7 +92,9 @@
     <label>Difficulty <select id="oDiff"><option value="easy">Easy (steering help)</option><option value="normal">Normal</option><option value="pro">Pro</option></select></label>
     <label>Auto-throttle (no GAS button needed) <input type="checkbox" id="oAuto"></label>
     <p class="note">🔒 Tip: hard tilts can flip an iPhone to portrait. Turn on <b>Portrait Orientation Lock</b> in Control Center (swipe down from the top-right) — Tilt Rider notices and turns itself sideways, so the screen never flips mid-race.</p>
-    <label>Graphics <select id="oQual"><option value="auto">Auto</option><option value="low">Low (fastest)</option><option value="med">Medium</option><option value="high">High (shadows)</option></select></label>
+    <label>Graphics <select id="oQual"><option value="auto">Auto</option><option value="low">Low (fastest)</option><option value="med">Medium (shadows)</option><option value="high">High (full PBR + glow)</option></select></label>
+    <label>Weather <select id="oWeather"><option value="clear">Clear</option><option value="rain">Rain (wet road)</option></select></label>
+    <label>Light glow <select id="oBloom"><option value="auto">Auto (High)</option><option value="on">On</option><option value="off">Off</option></select></label>
     <label>Music <input type="checkbox" id="oMusic"></label>
     <label>Sound <input type="checkbox" id="oSound"></label>
     <button class="mid danger" id="oReset">Reset all progress</button>
