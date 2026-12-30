@@ -161,6 +161,11 @@ export function getPolyHavenRoadAlbedo(theme, res, renderer) {
 
 export function terrainPbrName(theme, side) {
   if (theme === 'snow') return 'snow';
+  if (theme === 'alps') return 'grass';
+  if (theme === 'venice') return side < 0 ? 'sand' : 'concrete';
+  if (theme === 'santorini') return side < 0 ? 'sand' : 'rock';
+  if (theme === 'iceland') return side < 0 ? 'sand' : 'snow';
+  if (theme === 'niagara') return side < 0 ? 'rock' : 'grass';
   if (CITY_THEMES.has(theme)) return 'concrete';
   if (COAST_THEMES.has(theme)) return side < 0 ? 'sand' : 'grass';
   if (theme === 'egypt') return 'sand';

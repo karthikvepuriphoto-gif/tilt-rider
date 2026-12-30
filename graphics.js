@@ -1,4 +1,5 @@
 import * as THREE from './three.module.min.js';
+import { BACKDROP_COL_2, isNewLandmark2, computeLandmarkPlacement2, buildLandmarkMesh2 } from './tracks2.js';
 
 const CITY_THEMES = new Set(['city', 'paris', 'london', 'nyc', 'tokyo', 'hyd', 'dubai']);
 const DESERT_THEMES = new Set(['canyon', 'egypt', 'rome']);
@@ -338,6 +339,7 @@ export function buildSkyDome(def, isRain = false, qual = 'high') {
       rain: { value: isRain ? 1.0 : 0.0 },
       cloudsOn: { value: qual === 'low' ? 0.4 : 1.0 },
       time: { value: 0.0 },
+      aurora: { value: def.aurora ? 1.0 : 0.0 },
     },
     vertexShader: `
       varying vec3 vp;
@@ -349,7 +351,7 @@ export function buildSkyDome(def, isRain = false, qual = 'high') {
     `,
     fragmentShader: `
       uniform vec3 top, hor, bot, sdir, scol, ccol, clit;
-      uniform float night, rain, cloudsOn, time;
+      uniform float night, rain, cloudsOn, time, aurora;
       varying vec3 vp;
 
       float h2(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453123); }
@@ -389,6 +391,19 @@ export function buildSkyDome(def, isRain = false, qual = 'high') {
           float st = step(0.9965, h3(q));
           float tw = 0.7 + 0.3 * sin(time * 2.5 + h3(q + 3.1) * 20.0);
           c += vec3(st * tw) * smoothstep(0.05, 0.28, y);
+        }
+
+        // animated Aurora Borealis curtains for Iceland Northern Lights
+        if (aurora > 0.5 && y > 0.04) {
+          float ang = atan(vp.x, vp.z);
+          float w1 = sin(ang * 3.0 + time * 0.45 + sin(vp.x * 4.0 + time * 0.3) * 1.4);
+          float w2 = sin(ang * 5.0 - time * 0.32 + cos(vp.z * 3.5 - time * 0.25) * 1.2);
+          float band1 = exp(-pow((y - (0.28 + 0.08 * w1)) * 7.5, 2.0));
+          float band2 = exp(-pow((y - (0.42 + 0.09 * w2)) * 6.5, 2.0));
+          float shimmer = 0.65 + 0.35 * sin(ang * 14.0 + time * 1.8 + y * 9.0);
+          vec3 aCol1 = mix(vec3(0.08, 0.96, 0.62), vec3(0.18, 0.78, 1.0), clamp(y * 1.6, 0.0, 1.0));
+          vec3 aCol2 = mix(vec3(0.35, 0.95, 0.55), vec3(0.62, 0.26, 0.98), clamp((y - 0.22) * 2.4, 0.0, 1.0));
+          c += (aCol1 * band1 * 0.95 + aCol2 * band2 * 0.75) * shimmer * smoothstep(0.04, 0.18, y);
         }
 
         // soft procedural cloud deck above horizon
@@ -895,6 +910,7 @@ export function buildBackdropMeshes(def, track, scene, instFn, geo, rngf) {
     taj: 0x7aa078, hyd: 0xa07858, paris: 0x202034, beijing: 0x526048, london: 0x505a68,
     nyc: 0x16182c, egypt: 0xc89050, tokyo: 0x241634, sydney: 0x5c8698, rio: 0x326242,
     rome: 0xa88868, sf: 0x647886, dubai: 0x1c1632, mumbai: 0x7a6860,
+    ...BACKDROP_COL_2,
   };
   const col = colMap[th] || 0x606870;
   const isCity = CITY_THEMES.has(th), isCoast = COAST_THEMES.has(th), isDesert = DESERT_THEMES.has(th);
@@ -914,7 +930,7 @@ export function buildBackdropMeshes(def, track, scene, instFn, geo, rngf) {
     : isDesert ? new THREE.CylinderGeometry(0.55, 1.0, 1, 7)
     : new THREE.SphereGeometry(0.85, 8, 5, 0, Math.PI * 2, 0, Math.PI * 0.52);
   instFn(ridgeGeo, new THREE.MeshBasicMaterial({ color: c, fog: false }), list, false);
-  if (th === 'snow') {
+  if (th === 'snow' || th === 'alps' || th === 'iceland') {
     const caps = list.map(it => ({ ...it, y: it.y + it.sy * 0.25, sx: it.sx * 0.52, sy: it.sy * 0.36, sz: it.sx * 0.52 }));
     instFn(new THREE.SphereGeometry(0.8, 7, 4, 0, Math.PI * 2, 0, Math.PI * 0.45), new THREE.MeshBasicMaterial({ color: 0xf0f6ff, fog: false }), caps, false);
   }
@@ -924,6 +940,7 @@ export function buildBackdropMeshes(def, track, scene, instFn, geo, rngf) {
 export function computeLandmarkPlacement(def, track, RW, terrainYFn) {
   const lm = def.landmark;
   if (!lm) return null;
+  if (isNewLandmark2(lm)) return computeLandmarkPlacement2(def, track, RW, terrainYFn);
   const tr = track, i = Math.floor(tr.N * 0.35), p = tr.P[i], r = tr.R[i], t0 = tr.T[i];
   const NEWLM = ['opera', 'redeemer', 'colosseum', 'goldengate', 'burj', 'gateway'];
   let ox, oz, oy, rotY = 0;
@@ -1003,6 +1020,7 @@ export function computeLandmarkPlacement(def, track, RW, terrainYFn) {
 
 export function buildLandmarkMesh(placement, geo, sharedMaps, bloomOn, scene) {
   if (!placement) return null;
+  if (isNewLandmark2(placement.lm)) return buildLandmarkMesh2(placement, geo, sharedMaps, bloomOn, scene);
   const { lm, ox, oy, oz, rotY } = placement;
   const g = new THREE.Group();
   const white = MStd(0xf6f2ea, { rough: 0.35, metal: 0.08 });

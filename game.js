@@ -1,4 +1,5 @@
 import * as THREE from './three.module.min.js';
+import { NEW_TRACKS_2, THEMECOL_2, WATER_THEMES_2, NEW_THEMES_2, buildScenery2, makeMistParticles, stepMist } from './tracks2.js';
 import {
   getSharedMaps, makeRoadAlbedo, buildTrackEnv, buildGarageEnv, buildSkyDome, MStd,
   buildBikeModel, buildCarModel, buildTruckModel, getPalmCrownGeo, getBushGeo,
@@ -144,7 +145,7 @@ const TRACKS = [
     sky: [0x060a24, 0x3a2050, 0x140c28], sun: [0.3, 0.6, 0.3], sunCol: 0xffc080, sunInt: 0.9, hemi: [0x6a70b0, 0x302018, 1.15], fog: [0x1c1434, 85, 820], grip: 1, night: true, art: 'linear-gradient(#060a24,#5a2a70 70%,#d0a050 71%,#140c18 73%)' },
   { id: 'mumbai', name: 'Mumbai Sea Breeze', desc: 'Sunset ride by the sea to the Gateway of India!', theme: 'mumbai', landmark: 'gateway', rw: 10, R: 445, seed: 211, rad: [[2, .12, 1.5], [4, .08, .3], [6, .04, 1]], hills: [[2, 3, 0], [5, 1.5, 1]], laps: 2, traffic: 12, obst: 7, cross: 6, ramps: 4, bumps: 2, diff: 3,
     sky: [0x3a4a9a, 0xff9a60, 0xc87050], sun: [-0.7, 0.15, -0.3], sunCol: 0xffa060, sunInt: 2.4, hemi: [0xffd0b0, 0x806050, 1.2], fog: [0xe8a080, 120, 1000], grip: .98, art: 'linear-gradient(#3a4a9a,#ff9a60 60%,#d8b070 61%,#2a5a90 72%)' },
-
+  ...NEW_TRACKS_2,
 ];
 
 /* ---------------- save ---------------- */
@@ -327,7 +328,7 @@ function makeBike(o) {
 }
 
 /* ---------------- track ---------------- */
-let scene, track, sun, hemi, racers = [], traffic = [], obstacles = [], crossTraffic = [], ramps = [], bumps = [], dust, snow, rain = null, trackEnvRT = null, skyMat = null, lmPlacement = null, waterBase = false;
+let scene, track, sun, hemi, racers = [], traffic = [], obstacles = [], crossTraffic = [], ramps = [], bumps = [], dust, snow, rain = null, mist = null, trackEnvRT = null, skyMat = null, lmPlacement = null, waterBase = false;
 function genTrack(def) {
   const ctrl = [], NC = 400;
   for (let j = 0; j < NC; j++) {
@@ -353,7 +354,7 @@ function profile(i, side) {
   const tr = track, th = tr.def.theme, N = tr.N, y0 = tr.P[i].y, base = tr.minY - 3;
   const n1 = wave(i, N, 7, side * 2), n2 = wave(i, N, 17, side), n3 = wave(i, N, 31, side * 3);
   let o, h;
-  if (COAST_THEMES.has(th)) { if (side < 0) { o = [8.4, 12, 24, 45, 110]; h = [0, -.3, -2.2, -8, base - 25 - y0]; } else { o = [8.4, 13, 28, 70, 260]; h = [0, .4, 3 + 3 * n1, 14 + 10 * n2, base + 30 + 25 * n3 - y0]; } }
+  if (COAST_THEMES.has(th) || WATER_THEMES_2.has(th)) { if (side < 0) { o = [8.4, 12, 24, 45, 110]; h = [0, -.3, -2.2, -8, base - 25 - y0]; } else { o = [8.4, 13, 28, 70, 260]; h = [0, .4, 3 + 3 * n1, 14 + 10 * n2, base + 30 + 25 * n3 - y0]; } }
   else if (DESERT_THEMES.has(th)) { o = [8.4, 12, 22, 38, 70, 260]; h = [0, .3, 2 + n2, 22 + 10 * n1, 42 + 14 * n3, base + 10 - y0]; }
   else if (CITY_THEMES.has(th)) { o = [8.4, 8.6, 14, 16, 260]; h = [0, .22, .22, 0, base + 2.8 - y0]; }
   else if (FOREST_THEMES.has(th)) { if (side * (n1 > 0 ? 1 : -1) > 0) { o = [8.4, 12, 25, 60, 260]; h = [0, .4, 4 + 2 * n2, 18 + 10 * n3, base + 40 - y0]; } else { o = [8.4, 12, 25, 60, 260]; h = [0, -.4, -4 + n2, -14 + 6 * n3, base - y0]; } }
@@ -382,12 +383,13 @@ const THEMECOL = {
   sf: { L: ['#b8b8a0', '#c8c8a8', '#a8b090', '#90a080', '#90a080'], R: ['#a8a890', '#6a9058', '#5a8048', '#4a7040', '#5a8050'], base: 0x3a6a98 },
   dubai: { L: ['#787080', '#9890a0', '#686070', '#302838', '#201828'], base: 0x201828 },
   mumbai: { L: ['#d8c090', '#e0c8a0', '#c8b080', '#b09868', '#b09868'], R: ['#c8b088', '#80a050', '#6a9040', '#588038', '#6a8848'], base: 0x2a6aa0 },
+  ...THEMECOL_2,
 };
 const CITY_THEMES = new Set(['city', 'paris', 'london', 'nyc', 'tokyo', 'hyd', 'dubai']);
 const DESERT_THEMES = new Set(['canyon', 'egypt', 'rome']);
 const COAST_THEMES = new Set(['coast', 'taj', 'sydney', 'sf', 'mumbai']);
 const FOREST_THEMES = new Set(['forest', 'beijing', 'rio']);
-const CONE_THEMES = new Set(['city', 'coast', 'paris', 'london', 'tokyo', 'nyc', 'hyd', 'taj', 'sydney', 'sf', 'dubai', 'mumbai']);
+const CONE_THEMES = new Set(['city', 'coast', 'paris', 'london', 'tokyo', 'nyc', 'hyd', 'taj', 'sydney', 'sf', 'dubai', 'mumbai', 'lincoln', 'fuji', 'venice', 'niagara']);
 let RW = 8.4;
 function buildWorld(def) {
   RW = def.rw || 8.4;
@@ -496,7 +498,7 @@ function buildWorld(def) {
   }
 
   // Shimmering PBR Water / Ground Base Plane
-  const isWater = th === 'coast' || th === 'sydney' || th === 'sf' || th === 'mumbai';
+  const isWater = th === 'coast' || th === 'sydney' || th === 'sf' || th === 'mumbai' || WATER_THEMES_2.has(th);
   waterBase = isWater;
   const baseCol = (THEMECOL[th] || THEMECOL.city).base;
   const baseMat = isWater
@@ -523,6 +525,7 @@ function buildWorld(def) {
   dust = makeParticles(260, rainOn ? 0xd0e4ff : th === 'snow' ? 0xffffff : CITY_THEMES.has(th) ? 0xb0b0c0 : COAST_THEMES.has(th) ? 0xe8d8b0 : FOREST_THEMES.has(th) ? 0x9a8a6a : 0xd09060, rainOn ? 1.6 : 1.3);
   snow = th === 'snow' ? makeSnow() : null;
   rain = rainOn ? makeRain(qName, scene) : null;
+  mist = makeMistParticles(lmPlacement, dotTex, qName, scene);
 }
 function makeParticles(n, color, size) {
   const g = new THREE.BufferGeometry(); const p = new Float32Array(n * 3).fill(-9999); g.setAttribute('position', new THREE.BufferAttribute(p, 3));
@@ -535,6 +538,10 @@ function makeSnow() { const n = qName === 'low' ? 600 : 1400, g = new THREE.Buff
 
 function inst(geom, mat, list, shadow = true) { if (!list.length) return null; const m = new THREE.InstancedMesh(geom, mat, list.length); const o = new THREE.Object3D(), c = new THREE.Color(); list.forEach((it, k) => { o.position.set(it.x, it.y, it.z); o.rotation.set(it.rx || 0, it.ry || 0, it.rz || 0); o.scale.set(it.sx, it.sy, it.sz); o.updateMatrix(); m.setMatrixAt(k, o.matrix); if (it.c !== undefined) m.setColorAt(k, c.set(it.c)); }); m.castShadow = shadow; m.receiveShadow = true; scene.add(m); return m; }
 function buildScenery(def, lmPlace) {
+  if (NEW_THEMES_2.has(def.theme)) {
+    buildScenery2(def, track, RW, Q, lmPlace, terrainY, inst, geo, rngf, sharedMaps, scene);
+    return;
+  }
   const tr = track, th = def.theme, rnd = rngf(def.seed * 7), N = tr.N, dens = Q.dens;
   const blocked = (x, z, extraR = 0) => {
     if (!lmPlace) return false;
@@ -1149,6 +1156,7 @@ function tickRace(dt) {
   for (const r of racers) { if (!racing) continue; if (r.isP) updateRacer(r, dt, r.done ? { steer: 0, thr: false, brk: true, kick: 0 } : inp); else updateRacer(r, dt, null); }
   if (racing) updateTraffic(dt); else { traffic.forEach(c => placeObj(c.m, c.s, c.x, 0)); crossTraffic.forEach(c => placeObj(c.m, c.s, c.x, Math.PI / 2)); ramps.forEach(rp => placeObj(rp.m, rp.s, rp.x, 0)); }
   stepParticles(dust, dt);
+  if (mist) stepMist(mist, dt);
   const p = player(); frameAt(p.s, F);
   const v = p.v;
   // Phone = short side ≤500 (covers iPhone 17 Pro ~874×402). iPad landscape short side is ~744–820 → mid zoom.
@@ -1245,7 +1253,7 @@ $('bStart').addEventListener('click', async () => {
 $('bRace').onclick = () => goMenu('sTracks'); $('bGarage').onclick = () => goMenu('sGarage'); $('bSettings').onclick = () => goMenu('sSettings');
 $('rotGo').onclick = () => { rotDismissed = true; resize(); };
 // Gentle curve: same as before up to track 8, then +600 per track, so all stay well under the 24,000 Nova bike
-const trackCost = i => i <= 8 ? 1200 * i : 9600 + 600 * (i - 8);
+const trackCost = i => i <= 8 ? 1200 * i : Math.min(20000, 9600 + 500 * (i - 8));
 function renderTracks() {
   const el = $('trackList'); el.innerHTML = '';
   TRACKS.forEach((t, i) => { const un = S.unlocked.includes(t.id); const cost = trackCost(i); const c = document.createElement('button'); c.className = 'card';
