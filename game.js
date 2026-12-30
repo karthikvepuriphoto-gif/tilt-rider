@@ -5,6 +5,10 @@ import {
   buildBackdropMeshes, computeLandmarkPlacement, buildLandmarkMesh,
   makeRain, stepRain, drawBloomFX
 } from './graphics.js';
+import {
+  preloadCoreModels, modelsReady, getPbrSet, getPolyHavenRoadAlbedo,
+  terrainPbrName, applyAntiTiling, buildBlenderBike
+} from './assets.js';
 const $ = id => document.getElementById(id);
 const clamp = (v, a, b) => v < a ? a : v > b ? b : v;
 const lerp = (a, b, t) => a + (b - a) * t;
@@ -313,7 +317,14 @@ const mats = {
 };
 function glassMat() { return MStd(0x9fd8ff, { rough: 0.06, metal: 0.18, env: 1.5, transparent: true, opacity: .48 }); }
 function part(g, mat, sx, sy, sz, x, y, z, parent, rx = 0) { const m = new THREE.Mesh(g, mat); m.scale.set(sx, sy, sz); m.position.set(x, y, z); m.rotation.x = rx; m.castShadow = true; parent.add(m); return m; }
-function makeBike(o) { return buildBikeModel(o, geo, mats, decalTex, sharedMaps, isBloomOn()); }
+function makeBike(o) {
+  const useLod = (o.isP === false) || qName === 'low';
+  if (modelsReady()) {
+    const m = buildBlenderBike(o, geo, mats, decalTex, sharedMaps, isBloomOn(), useLod);
+    if (m) return m;
+  }
+  return buildBikeModel(o, geo, mats, decalTex, sharedMaps, isBloomOn());
+}
 
 /* ---------------- track ---------------- */
 let scene, track, sun, hemi, racers = [], traffic = [], obstacles = [], crossTraffic = [], ramps = [], bumps = [], dust, snow, rain = null, trackEnvRT = null, skyMat = null, lmPlacement = null, waterBase = false;
@@ -431,14 +442,16 @@ function buildWorld(def) {
     g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
     g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
     g.setIndex(idx); g.computeVertexNormals();
+    const texRes = qName === 'high' ? '2k' : '1k';
+    const asphaltPbr = getPbrSet('asphalt', texRes, renderer);
     const roadMat = new THREE.MeshStandardMaterial({
-      map: makeRoadAlbedo(th, renderer),
-      normalMap: sharedMaps.roadNormal,
-      normalScale: new THREE.Vector2(rainOn ? 0.18 : 0.34, rainOn ? 0.18 : 0.34),
-      roughnessMap: rainOn ? sharedMaps.roadRoughWet : sharedMaps.roadRoughDry,
-      roughness: rainOn ? 0.36 : 0.92,
-      metalness: rainOn ? 0.34 : 0.05,
-      envMapIntensity: rainOn ? 1.9 : 0.75,
+      map: getPolyHavenRoadAlbedo(th, texRes, renderer),
+      normalMap: asphaltPbr.normalMap,
+      normalScale: new THREE.Vector2(rainOn ? 0.30 : 0.65, rainOn ? 0.30 : 0.65),
+      roughnessMap: rainOn ? sharedMaps.roadRoughWet : asphaltPbr.roughnessMap,
+      roughness: rainOn ? 0.34 : 0.95,
+      metalness: rainOn ? 0.34 : 0.04,
+      envMapIntensity: rainOn ? 1.95 : 0.8,
       side: THREE.DoubleSide,
     });
     const rm = new THREE.Mesh(g, roadMat); rm.receiveShadow = true; scene.add(rm);
@@ -453,9 +466,9 @@ function buildWorld(def) {
       for (let j = 0; j < nv; j++) {
         const o = pr.o[j] * side;
         pos.push(p.x + r.x * o, pr.y[j], p.z + r.z * o);
-        uv.push(pr.o[j] / 48, (i * tr.step) / 48);
-        cc.copy(cols[Math.min(j, cols.length - 1)]);
-        const n = .92 + .08 * Math.sin(k * .37 + j * 3.1) * Math.sin(k * .11 + j);
+        uv.push(pr.o[j] / 14, (i * tr.step) / 14);
+        cc.copy(cols[Math.min(j, cols.length - 1)]).lerp(new THREE.Color(0xffffff), 0.52);
+        const n = .94 + .06 * Math.sin(k * .37 + j * 3.1) * Math.sin(k * .11 + j);
         cc.multiplyScalar(n); col.push(cc.r, cc.g, cc.b);
       }
       if (i < N) for (let j = 0; j < nv - 1; j++) { const a = i * nv + j, b = a + nv; idx.push(a, b, a + 1, a + 1, b, b + 1); }
@@ -465,15 +478,20 @@ function buildWorld(def) {
     g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
     g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
     g.setIndex(idx); g.computeVertexNormals();
+    const texResT = qName === 'high' ? '2k' : '1k';
+    const tPbr = getPbrSet(terrainPbrName(th, side), texResT, renderer);
     const tMat = new THREE.MeshStandardMaterial({
       vertexColors: true,
-      normalMap: sharedMaps.terrainNormal,
-      normalScale: new THREE.Vector2(0.45, 0.45),
-      roughness: th === 'snow' ? 0.65 : 0.92,
+      map: tPbr.map,
+      normalMap: tPbr.normalMap,
+      normalScale: new THREE.Vector2(0.75, 0.75),
+      roughnessMap: tPbr.roughnessMap,
+      roughness: th === 'snow' ? 0.72 : 0.96,
       metalness: 0.02,
-      envMapIntensity: 0.55,
+      envMapIntensity: 0.65,
       side: THREE.DoubleSide,
     });
+    applyAntiTiling(tMat, 0.14);
     const m = new THREE.Mesh(g, tMat); m.receiveShadow = true; scene.add(m);
   }
 
@@ -1098,12 +1116,12 @@ const SHARED_TEXS = new Set([windowTex, dotTex, ...Object.values(sharedMaps).fil
 function disposeScene(sc) {
   const sharedGeos = new Set([...Object.values(geo), getPalmCrownGeo(), getBushGeo()]);
   sc.traverse(o => {
-    if (o.geometry && !sharedGeos.has(o.geometry)) o.geometry.dispose();
+    if (o.geometry && !sharedGeos.has(o.geometry) && !o.geometry.userData?.shared) o.geometry.dispose();
     if (o.material) {
       const ms = Array.isArray(o.material) ? o.material : [o.material];
       ms.forEach(m => {
         for (const k of ['map', 'normalMap', 'roughnessMap', 'emissiveMap']) {
-          if (m[k] && !SHARED_TEXS.has(m[k])) m[k].dispose();
+          if (m[k] && !SHARED_TEXS.has(m[k]) && !m[k].userData?.shared) m[k].dispose();
         }
         if (!Object.values(mats).includes(m)) m.dispose();
       });
@@ -1347,7 +1365,13 @@ function showResults() {
 $('rAgain').onclick = () => startRace(curTrack); $('rMenu').onclick = () => goMenu('sTitle'); $('rNext').onclick = () => startRace(curTrack + 1);
 
 resize(); refreshGarageBike(); applySound(); requestAnimationFrame(loop);
-window.TR = { camInfo: () => ({ w: VW(), h: VH(), short: Math.min(VW(), VH()), phone: Math.min(VW(), VH()) <= 500, fov: camera.fov }), obstacles: () => obstacles, crossTraffic: () => crossTraffic, ramps: () => ramps, bumps: () => bumps, snapCam: () => { camInit = false; }, get S() { return S; }, get rot() { return ROT; }, get paused() { return paused; }, get softPaused() { return softPaused; }, get RW() { return RW; }, setRot, get state() { return state; }, startRace, tilt, racers: () => racers, player, track: () => track, finish: () => { const p = player(); p.lap = track.def.laps - 1; p.s = track.L - 2; p.v = 40; }, crash: r => crash(r || player()), q: () => qName, setQuality: (q) => { S.set.qual = q; autoQStep = null; save(); pickQuality(); resize(); return qName; }, setWeather: (w) => { S.set.weather = w; save(); return w; }, setBloom: (b) => { S.set.bloom = b; save(); return b; }, fps: () => window.__trFps || 0, landmark: () => lmPlacement, goMenu, steer: () => readInput(0.016).steer, fastStart: () => { countT = 0.01; }, riderRect: () => { const bx = new THREE.Box3().setFromObject(player().b.root); let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9; for (let i = 0; i < 8; i++) { const v = new THREE.Vector3(i & 1 ? bx.max.x : bx.min.x, i & 2 ? bx.max.y : bx.min.y, i & 4 ? bx.max.z : bx.min.z).project(camera); const X = (v.x + 1) / 2 * VW(), Y = (1 - v.y) / 2 * VH(); x0 = Math.min(x0, X); x1 = Math.max(x1, X); y0 = Math.min(y0, Y); y1 = Math.max(y1, Y); } return { x0, y0, x1, y1 }; }, forceCross: i => { const c = crossTraffic[i|0]; if (!c) return null; c.mode = 'approach'; c.phase = 0; c.x = c.side * (RW + 22); c.dir = -c.side; c.hitT = 0; c.m.visible = true; placeObj(c.m, c.s, c.x, Math.PI / 2); return { s: c.s, x: c.x, side: c.side, mode: c.mode }; },
+preloadCoreModels(p => {
+  const b = $('loadBar'); if (b) b.style.width = Math.round(12 + p * 88) + '%';
+}).then(() => {
+  const w = $('loadWrap'); if (w) w.style.display = 'none';
+  refreshGarageBike();
+});
+window.TR = { camInfo: () => ({ w: VW(), h: VH(), short: Math.min(VW(), VH()), phone: Math.min(VW(), VH()) <= 500, fov: camera.fov }), obstacles: () => obstacles, crossTraffic: () => crossTraffic, ramps: () => ramps, bumps: () => bumps, snapCam: () => { camInit = false; }, get S() { return S; }, get rot() { return ROT; }, get paused() { return paused; }, get softPaused() { return softPaused; }, get RW() { return RW; }, setRot, get state() { return state; }, startRace, tilt, racers: () => racers, player, track: () => track, finish: () => { const p = player(); p.lap = track.def.laps - 1; p.s = track.L - 2; p.v = 40; }, crash: r => crash(r || player()), q: () => qName, setQuality: (q) => { S.set.qual = q; autoQStep = null; save(); pickQuality(); resize(); return qName; }, setWeather: (w) => { S.set.weather = w; save(); return w; }, setBloom: (b) => { S.set.bloom = b; save(); return b; }, fps: () => window.__trFps || 0, landmark: () => lmPlacement, modelsReady, goMenu, steer: () => readInput(0.016).steer, fastStart: () => { countT = 0.01; }, riderRect: () => { const bx = new THREE.Box3().setFromObject(player().b.root); let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9; for (let i = 0; i < 8; i++) { const v = new THREE.Vector3(i & 1 ? bx.max.x : bx.min.x, i & 2 ? bx.max.y : bx.min.y, i & 4 ? bx.max.z : bx.min.z).project(camera); const X = (v.x + 1) / 2 * VW(), Y = (1 - v.y) / 2 * VH(); x0 = Math.min(x0, X); x1 = Math.max(x1, X); y0 = Math.min(y0, Y); y1 = Math.max(y1, Y); } return { x0, y0, x1, y1 }; }, forceCross: i => { const c = crossTraffic[i|0]; if (!c) return null; c.mode = 'approach'; c.phase = 0; c.x = c.side * (RW + 22); c.dir = -c.side; c.hitT = 0; c.m.visible = true; placeObj(c.m, c.s, c.x, Math.PI / 2); return { s: c.s, x: c.x, side: c.side, mode: c.mode }; },
   forceJump: () => { const p = player(); const rp = ramps[0]; if (!rp) { p.airY = 2; p.airVy = 10; return null; } p.s = rp.s; p.x = rp.x; p.v = 42; p.airY = rp.h; p.airVy = 9; p.jumpCd = 0; return { s: rp.s, h: rp.h }; },
   driveOntoRamp: (ri = 0) => { const p = player(); const rp = ramps[ri]; if (!rp) return null; p.s = rp.s - rp.len * .55; p.x = rp.x; for (const c of traffic) if (Math.abs(wrapDS(c.s - rp.s)) < 60) c.s = (c.s + 120) % track.L; for (const r of racers) if (!r.isP && Math.abs(wrapDS(r.s - rp.s)) < 30) r.s = (r.s + 60) % track.L; p.v = 38; p.airY = 0; p.airVy = 0; p.jumpCd = 0; p.crashT = 0; p.ghost = 0; window.__jumps = 0; return { s: p.s, x: p.x, rampS: rp.s, len: rp.len, h: rp.h, w: rp.w }; },
   airInfo: () => { const p = player(); const rp = ramps.find(r => { let a = p.s - (r.s - r.len * .5); const L = track.L; if (a > L / 2) a -= L; if (a < -L / 2) a += L; return a >= -0.2 && a <= r.len + 0.3 && Math.abs(p.x - r.x) <= r.w * .55; }); const bx = new THREE.Box3().setFromObject(p.b.root); return { airY: p.airY, airVy: p.airVy, groundY: p.groundY, jumpCd: p.jumpCd, s: p.s, x: p.x, v: p.v, jumps: window.__jumps || 0, onRamp: !!rp, rampH: rp ? rp.h : 0, bikeMinY: bx.min.y, bikeY: p.b.root.position.y, roadY: (() => { frameAt(p.s, F); return F.p.y; })() }; },
